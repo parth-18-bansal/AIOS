@@ -42,6 +42,8 @@ are adding extra 0x80 so it is 0x2080 now each hart in total take 0x100 that is 
 so this give the address of each hart's senable register
 */
 #define PLIC_SENABLE(hart) (PLIC + 0x2080 + (hart) * 0x100)
+#define PLIC_SPRIORITY(hart) (PLIC + 0x201000 + (hart) * 0x2000)
+#define PLIC_SCLAIM(hart) (PLIC + 0x201004 + (hart) * 0x2000)
 
 // this is ram starting address, here kernel code starts
 #define KERNBASE 0x80000000L
