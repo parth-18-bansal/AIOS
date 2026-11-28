@@ -30,6 +30,19 @@ so here we are defining like this:
 // PLIC = platform level interrupt controller
 #define PLIC 0x0c000000L
 
+/*
+in plic enable register start from PLIC + 0X2000, so first enable register is at PLIC + 0X2000
+
+now for each hart, we have two context M-mode and S-mode and each register is of 128 bytes = 0x80 size
+so for each hart there are two register each of size 0x80 so one hart will take 0x80 + 0x80 = 0x100
+
+now first we have M-mode enable register then S-mode enable register, so we want to set for s-mode so we
+are adding extra 0x80 so it is 0x2080 now each hart in total take 0x100 that is why hart * 0x100
+
+so this give the address of each hart's senable register
+*/
+#define PLIC_SENABLE(hart) (PLIC + 0x2080 + (hart) * 0x100)
+
 // this is ram starting address, here kernel code starts
 #define KERNBASE 0x80000000L
 

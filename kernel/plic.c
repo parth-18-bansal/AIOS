@@ -56,5 +56,5 @@ void plicinithart(void){
     so here for each hart we are enabling interrupt from uart and virtio.
     */
 
-    *(volatile uint32 *)PLIC_SENABLE(hart) = 
+    *(volatile uint32 *)PLIC_SENABLE(hart) = (1 << UART0_IRQ) | (1 << VIRTIO0_IRQ);
 }
