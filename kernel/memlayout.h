@@ -17,9 +17,15 @@ so here we are defining like this:
 // are mapped with uart registers
 #define UART0 0x10000000L
 
+// every device has interrupt request id, it's value depends on the Plic hardware
+// by this plic get to know which device has produced the interrupt
+#define UART0_IRQ 10
+
 // VIRTIO0 is the starting address of a  virtual page.
 // virtio is the virtual disk
 #define VIRTIO0 0x10001000
+
+#define VIRTIO0_IRQ 1
 
 // PLIC = platform level interrupt controller
 #define PLIC 0x0c000000L

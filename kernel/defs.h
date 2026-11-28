@@ -11,10 +11,14 @@ void                consoleinit(void);
 void*               kalloc(void);
 
 // proc.c
+int                 cpuid(void);
 struct proc*        myproc();
 void                procdump();
 int                 either_copyout(int user_dst, uint64 dst, void *src, uint64 len);
 int                 either_copyin(void *dst, int user_src, uint64 src, uint64 len);
+
+// plic.c
+void                plicinit(void);
 
 // string.c
 void*               memmove(void*, const void*, uint);

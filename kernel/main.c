@@ -1,3 +1,5 @@
+#include "defs.h"
+
 void main(){
     /*
     summary: up to know entry.S and start.c is running in each cpu core indivitually
@@ -8,6 +10,7 @@ void main(){
         consoleinit();
         kvminit();  // creates kernel page table
         kvminithart(); // turn on paging
+        plicinit();
         binit();  // creating the buffer cache array
         iinit();  // creating the inode array
         userinit(); // start first user process
