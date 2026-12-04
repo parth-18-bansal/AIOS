@@ -19,6 +19,12 @@ int                 either_copyin(void *dst, int user_src, uint64 src, uint64 le
 
 // plic.c
 void                plicinit(void);
+void                plicinithart(void);
+int                 plic_claim(void);
+void                plic_complete(int);
+
+// printk.c
+int                 printk(char*, . . .) __attribute__ ((format (printf , 1 , 2)));
 
 // string.c
 void*               memmove(void*, const void*, uint);

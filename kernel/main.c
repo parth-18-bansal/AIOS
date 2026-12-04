@@ -11,6 +11,7 @@ void main(){
         kvminit();  // creates kernel page table
         kvminithart(); // turn on paging
         plicinit();
+        plicinithart();
         binit();  // creating the buffer cache array
         iinit();  // creating the inode array
         userinit(); // start first user process
