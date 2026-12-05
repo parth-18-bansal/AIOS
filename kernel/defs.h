@@ -4,7 +4,7 @@ struct spinlock;
 
 // console.c
 void                consoleintr(int);
-void                consoleputc(int);
+void                consputc(int);
 void                consoleinit(void);
 
 // kalloc
