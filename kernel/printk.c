@@ -10,13 +10,76 @@ static struct{
     struct spinlock lock;
 } pr;
 
+static char digits[] = "0123456789abcdef";
+
 /*
-summary:
+summary: it takes the number and print that number in the console.
 */
 static void printint(long long xx, int base, int sign){
     char buf[20];
     int i;
     unsigned long long x;
+
+    /*
+    sign tells whether we have to treat the integer as signed 
+    integer or unsigned integer
+
+    so if signed and xx is negative then also print - e.g. -568
+    other wise print 568
+    */
+    if(sign && (sign = (xx < 0))){
+        x = -xx;
+    }
+    else{
+        x = xx;
+    }
+
+    i = 0;
+    
+    /*
+    here we are extracting each digit of the number and storing it in
+    an array
+
+    here we used do while to also capture xx = 0
+    */
+    do{
+        buf[i++] = digits[x % base];
+    } while ((x /= base) != 0);
+
+    // if number is signed and negative then print '-'
+    if(sign){
+        buf[i++] = '-';
+    }
+
+    // now we printing that number in the console
+    while( --i >= 0){
+        consputc(buf[i]);
+    }
+}
+
+
+/*
+summary: it is printing the hexadecimal representation of the number in the console
+*/
+static void printptr(uint64 x){
+    int i;
+
+    /*
+    hexadecimal number is represented with 0x prefix. and it's one digit represent
+    4 digits of binary so if number is uint64 it means it has 64 bits, so it's hexadecimal
+    representation will have 16 digits
+    */
+    consputc('0');
+    consputc('x');
+
+    // so we will traverse the loop 16 times, size of uint64 is 8 bytes
+    for(i = 0; i < (sizeof(uint64) * 2); i++, x <<= 4){
+        // here we are taking the 4 left most bits and converting the 
+        // those 4 bits into hexadecimal digit.
+        consputc(digits[x >> (sizeof(uint64) * 8 - 4)]);
+    }
+
+
 }
 
 
