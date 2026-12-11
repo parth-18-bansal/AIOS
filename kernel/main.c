@@ -8,6 +8,10 @@ void main(){
     */
     if (cpuid() == 0){
         consoleinit();
+        printkinit();
+        printk("\n");
+        printk("AIOS kernel is booting\n");
+        printk("\n");
         kvminit();  // creates kernel page table
         kvminithart(); // turn on paging
         plicinit();

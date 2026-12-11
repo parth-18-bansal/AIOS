@@ -124,13 +124,89 @@ int printk(char *fmt, ...){
             c2 = fmt[i + 2] & 0xff;
         }
 
+        // if signed integer
         if(c0 == 'd'){
-
+            printint(va_arg(ap, int), 10, 1);
         }
-
-
-
+        else if(c0 == 'l' && c1 == 'd'){
+            printint(va_arg(ap, uint64), 10, 1);
+            i += 1;
+        }
+        else if(c0 == 'l' && c1 == 'l' && c2 == 'd'){
+            printint(va_arg(ap, uint64), 10, 1);
+            i += 2;
+        }
+        // unsigned integer
+        else if(c0 == 'u'){
+            printint(va_arg(ap, uint32) , 10, 0);
+        }
+        else if(c0 == 'l' && c1 == 'u'){
+            printint(va_arg(ap, uint64), 10, 0);
+            i += 1;
+        }
+        else if(c0 == 'l' && c1 == 'l' && c2 == 'u'){
+            printint(va_arg(ap, uint64), 10, 0);
+            i += 2;
+        }
+        // hexadecimal number
+        else if(c0 == 'x'){
+            printint(va_arg(ap, uint32) , 16, 0);
+        }
+        else if(c0 == 'l' && c1 == 'x'){
+            printint(va_arg(ap, uint64), 16, 0);
+            i += 1;
+        }
+        else if(c0 == 'l' && c1 == 'l' && c2 == 'x'){
+            printint(va_arg(ap, uint64), 16, 0);
+            i += 2;
+        }
+        else if(c0 == 'p'){
+            printptr(va_arg(ap, uint64));
+        }
+        else if(c0 == 'c'){
+            consputc(va_arg(ap, uint));
+        }
+        else if(c0 == 's'){
+            if((s = va_arg(ap, char *)) == 0){
+                s = "(null)";
+            }
+            for(; *s; s++){
+                consputc(*s);
+            }
+        }
+        else if(c0 == '%'){
+            consputc('%');
+        }
+        else if(c0 == 0){
+            break;
+        }
+        else{
+            consputc('%');
+            consputc(c0);
+        }
     }
 
+    va_end(ap);
 
+    if(panicking == 0){
+        release(&pr.lock);
+    }
+
+    return 0;
+}
+
+
+void panic(char *s){
+    panicking = 1;
+    printk("panic: ");
+    printk("%s\n", s);
+    panicked = 1;
+
+    for(;;){
+        ;
+    }
+}
+
+void printkinit(void){
+    initlock(&pr.lock, "pr");
 }

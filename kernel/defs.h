@@ -24,7 +24,9 @@ int                 plic_claim(void);
 void                plic_complete(int);
 
 // printk.c
-int                 printk(char*, . . .) __attribute__ ((format (printf , 1 , 2)));
+int                 printk(char*, ...) __attribute__ ((format (printf , 1 , 2)));
+void                panic(char*) __attribute__((noreturn));
+void                printkinit(void);
 
 // string.c
 void*               memmove(void*, const void*, uint);
