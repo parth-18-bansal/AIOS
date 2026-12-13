@@ -28,6 +28,14 @@ int                 printk(char*, ...) __attribute__ ((format (printf , 1 , 2)))
 void                panic(char*) __attribute__((noreturn));
 void                printkinit(void);
 
+// spinklock.c
+void                acquire(struct spinlock*);
+int                 holding(struct spinlock*);
+void                initlock(struct spinlock*, char*);
+void                pop_off(void);
+void                push_off(void);
+void                release(struct spinlock*);
+
 // string.c
 void*               memmove(void*, const void*, uint);
 void*               memset(void*, int, uint);

@@ -1,4 +1,5 @@
 #include "spinlock.h"
+#include "defs.h"
 
 void freerange(void *pa_start, void *pa_end);
 
