@@ -1,6 +1,7 @@
 struct inode;
 struct proc;
 struct spinlock;
+struct context;
 
 // console.c
 void                consoleintr(int);
@@ -44,7 +45,7 @@ void*               memset(void*, int, uint);
 void                syscall(void);
 
 // swtch.S
-void                swtch(struct context *, struct context *);
+void                swtch(struct context*, struct context*);
 
 // trap.c
 void                prepare_return(void);
