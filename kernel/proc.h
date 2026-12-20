@@ -1,8 +1,3 @@
-#include "types.h"
-#include "param.h"
-#include "spinlock.h"
-#include "riscv.h"
-
 /*
 trapframe is the page where we store user cpu register values
 before cpu start to execute some other process, so that cpu can 

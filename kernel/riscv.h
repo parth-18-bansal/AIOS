@@ -1,9 +1,7 @@
-#include "types.h"
+#ifndef __ASSEMBLER__
 
 // which hart (core) is this?
-static inline uint64
-r_mhartid()
-{
+static inline uint64 r_mhartid(){
   uint64 x;
   asm volatile("csrr %0, mhartid" : "=r"(x));
   return x;
@@ -294,6 +292,8 @@ static inline void sfence_vma(){
 
 typedef uint64 *pagetable_t;
 typedef uint64 pte_t;
+
+#endif
 
 /*
 PTE = page table entry

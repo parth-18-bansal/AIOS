@@ -1,5 +1,3 @@
-# include "types.h"
-
 /*
 it is use to prevent the concurrent access of kerenl shared data structures
 for example if a cpu core is access an element of the proc array then other cpu's 
