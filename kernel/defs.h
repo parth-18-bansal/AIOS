@@ -10,6 +10,8 @@ void                consoleinit(void);
 
 // kalloc
 void*               kalloc(void);
+void                kfree(void *);
+void                kinit(void);
 
 // proc.c
 int                 cpuid(void);
