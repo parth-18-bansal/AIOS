@@ -18,6 +18,8 @@ int nextpid=1;
 
 extern void forkret(void);
 
+extern char trampoline[]; //trampoline.s
+
 
 /*
 here we are allocting a page for the process's kernel stack and mapping the va
@@ -59,7 +61,7 @@ struct cpu * mycpu(void){
 
 // it returns the current proccess which cpu is executing
 struct proc * myproc(void){
-    pushoff();
+    push_off();
     struct cpu *c = mycpu();
     struct proc *p = c->proc;
     pop_off();
@@ -160,7 +162,7 @@ static struct proc * allocproc(void){
 summary:
 it copies the len byte from kernel to kernel or kernel to user space
 */
-int either_copyout(int user_dst, uint dst, void *src, uint64 len){
+int either_copyout(int user_dst, uint64 dst, void *src, uint64 len){
     struct proc *p = myproc();
 
     // if destination is user then kernel to user copy

@@ -1,5 +1,10 @@
 #include "memlayout.h"
 
+.section trampsec
+.globl trampoline
+trampoline:
+.align 4
+.globl uservec
 uservec:
     #
     # csrw = control and status register write, so this instruction

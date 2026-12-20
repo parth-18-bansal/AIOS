@@ -15,6 +15,7 @@ void                kinit(void);
 
 // proc.c
 int                 cpuid(void);
+struct cpu*         mycpu(void);
 struct proc*        myproc();
 void                procdump();
 int                 either_copyout(int user_dst, uint64 dst, void *src, uint64 len);
@@ -57,6 +58,9 @@ void                uartintr(void);
 void                uartwrite(char [], int);
 void                uartputc_sync(int);
 void                uartinit(void);
+
+// vm.c
+void                kvmmap(pagetable_t, uint64, uint64, uint64, int);
 
 
 // number of element in fixed size array

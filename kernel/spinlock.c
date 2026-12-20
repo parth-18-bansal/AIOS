@@ -1,7 +1,8 @@
 #include "types.h"
-#include "proc.c"
+#include "proc.h"
 #include "riscv.h"
 #include "spinlock.h"
+#include "defs.h"
 
 void initlock(struct spinlock *lk, char *name){
     lk->name = name;
@@ -89,7 +90,7 @@ summary: disabling the interrupt globally
 */
 void push_off(void){
     uint64 flags = rc_sstatus(SSTATUS_SIE);
-    int old = !!(flags & SSTAUS_SIE);
+    int old = !!(flags & SSTATUS_SIE);
 
     if (mycpu()->noff == 0){
         mycpu()->intena = old;
