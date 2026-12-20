@@ -1,7 +1,12 @@
 #include "spinlock.h"
 #include "defs.h"
+#include "memlayout.h"
+#include "riscv.h"
+
 
 void freerange(void *pa_start, void *pa_end);
+
+extern char end[];
 
 struct run{
     struct run *next;
