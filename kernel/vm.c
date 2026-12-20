@@ -102,7 +102,7 @@ summary: it add a mapping in the kernel page table and only used during booting
 */
 void kvmmap(pagetable_t kpgtbl, uint64 va, uint64 pa, uint64 sz, int perm){
     if(mappages(kpgtbl, va, sz, pa, perm) != 0){
-        panic("kvmap");
+        panic("kvmmap");
     }    
 }
 
