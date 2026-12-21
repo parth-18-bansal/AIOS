@@ -5,7 +5,7 @@ summary: it is used to fill the value c in the page. so it take the starting add
 it takes the value that we want to fill and the number of the bytes that we want to fill
 and then it fill that amount of the memory with the value c.
 */
-void memset(void *dst, int c, uint n){
+void *memset(void *dst, int c, uint n){
     char *cdst = (char *)dst;
 
     int i;

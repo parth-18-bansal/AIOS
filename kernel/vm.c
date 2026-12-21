@@ -33,6 +33,9 @@ kernel page table. And walk, mappages, walkaddr, copyout, copyin, freewalk are c
 functions start with kvm maniputates the kernel page table
 */
 
+extern char etext[];
+extern char trampoline[];
+
 
 pagetable_t kernel_pagetable;
 

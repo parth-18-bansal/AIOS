@@ -43,6 +43,8 @@ void                release(struct spinlock*);
 // string.c
 void*               memmove(void*, const void*, uint);
 void*               memset(void*, int, uint);
+int                 strncmp(const char*, const char*, int);
+char*               strncpy(char*, const char*, int);
 
 // syscall.c
 void                syscall(void);
