@@ -3,6 +3,14 @@ struct proc;
 struct spinlock;
 struct context;
 
+// bio.c
+void                binit(void);
+struct buf*         bread(uint, uint);
+void                brelse(struct buf *);
+void                bwrite(struct buf*);
+void                bpin(struct buf*);
+void                bunpin(struct buf*);
+
 // console.c
 void                consoleintr(int);
 void                consputc(int);
@@ -62,8 +70,21 @@ void                uartputc_sync(int);
 void                uartinit(void);
 
 // vm.c
+void                kvminit(void);
 void                kvmmap(pagetable_t, uint64, uint64, uint64, int);
-
+void                kvminithart(void);
+pte_t*              walk(pagetable_t, uint64, int);
+uint64              walkaddr(pagetable_t, uint64);
+int                 ismapped(pagetable_t, uint64);
+uint64              vmfault(pagetable_t, uint64, uint64, int);
+int                 mappages(pagetable_t, uint64, uint64, uint64, int);
+pagetable_t         uvmcreate(void);
+void                uvmunmap(pagetable_t, uint64, uint64, int);
+void                uvmfree(pagetable_t, uint64);
+uint64              uvmalloc(pagetable_t, uint64, uint64, int);
+uint64              uvmdealloc(pagetable_t, uint64, uint64);
+int                 copyout(pagetable_t, uint64, uint64, char *, uint64);
+int                 copyin(pagetable_t, uint64, char *, uint64, uint64);
 
 // number of element in fixed size array
 #define NELEM(x) (sizeof(x) / sizeof(x[0]))

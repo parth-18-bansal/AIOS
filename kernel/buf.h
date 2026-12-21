@@ -1,6 +1,3 @@
-#include "sleeplock.h"
-#include "fs.h"
-
 /*
 buf is the buffer cache, kernel cache the block of the disk in the RAM, so that
 it does not have to access the disk again and again for the data

@@ -1,3 +1,4 @@
+#include "types.h"
 #include "spinlock.h"
 #include "buf.h"
 #include "param.h"
