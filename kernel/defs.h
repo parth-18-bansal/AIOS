@@ -26,8 +26,20 @@ int                 cpuid(void);
 struct cpu*         mycpu(void);
 struct proc*        myproc();
 void                procdump();
+void                proc_mapstacks(pagetable_t);
+pagetable_t         proc_pagetable(struct proc *);
 int                 either_copyout(int user_dst, uint64 dst, void *src, uint64 len);
 int                 either_copyin(void *dst, int user_src, uint64 src, uint64 len);
+void                userinit(void);
+int                 growproc(int);
+void                sched(void);
+void                sleep_prepare(void *chan);
+void                sleep(void);
+void                wakeup(void*);
+int                 killed(struct proc*);
+void                kexit(int);
+void                procdump(void);
+
 
 // plic.c
 void                plicinit(void);
@@ -68,6 +80,27 @@ void                uartintr(void);
 void                uartwrite(char [], int);
 void                uartputc_sync(int);
 void                uartinit(void);
+
+// fs.c
+void                iinit();
+void                fsinit(int);
+struct inode*       ialloc(uint, short);
+struct inode*       idup(struct inode*);
+void                ilock(struct inode*);
+void                iunlock(struct inode*);
+void                itrunc(struct inode*);
+void                iupdate(struct inode*);
+void                iput(struct inode*);
+void                iunlockput(struct inode*);
+void                ireclaim(int);
+void                stati(struct inode*, struct stat*);
+int                 readi(struct inode*, int, uint64, uint, uint);
+int                 writei(struct inode*, int, uint64, uint, uint);
+struct inode*       dirlookup(struct inode*, char*, uint*);
+int                 dirlink(struct inode*, char*, uint);
+int                 namecmp(const char*, const char*);
+struct inode*       namei(char*);
+struct inode*       nameiparent(char*, char*);
 
 // vm.c
 void                kvminit(void);

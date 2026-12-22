@@ -335,7 +335,7 @@ void sleep_prepare(void *chan){
 summary:
 here we setting the state of the process as sleeping and then calling scheduler
 */
-void sleep(){
+void sleep(void){
     struct proc *p = myproc();
 
     acquire(&p->lock);
