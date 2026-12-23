@@ -2,6 +2,7 @@ struct inode;
 struct proc;
 struct spinlock;
 struct context;
+struct stat;
 
 // bio.c
 void                binit(void);
