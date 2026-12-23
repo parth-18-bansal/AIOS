@@ -285,7 +285,7 @@ cpu has TLB which cache the va and pa mapping, this function is use to flush the
 the satp value to new page table.
 */
 static inline void sfence_vma(){
-    asm volatile("sfence.vam zero, zero" ::: "memory");
+    asm volatile("sfence.vma zero, zero" ::: "memory");
 }
 
 
