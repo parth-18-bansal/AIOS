@@ -96,6 +96,8 @@ pagetable_t kvmmake(void){
     kvmmap(kpgtbl, TRAMPOLINE, (uint64)trampoline, PGSIZE, PTE_R | PTE_X);
 
     proc_mapstacks(kpgtbl);
+
+    return kpgtbl;
 }
 
 
@@ -371,21 +373,6 @@ void uvmunmap(pagetable_t pagetable, uint64 va, uint64 npages, int do_free){
     }
 }
 
-
-
-
-/*
-summary: this function is used to delete all the mappings of the va and pa also then 
-delete the page table at the last
-*/
-void uvmfree(pagetable_t pagetable, uint64 sz){
-    if(sz > 0){
-        uvmunmap(pagetable, 0, PGGROUNDUP(sz) / PGSIZE, 1);
-    }
-    freewalk(pagetable);
-}
-
-
 /*
 summary:
 1) it is here oldsz < newsz (must)
@@ -400,7 +387,7 @@ uint64 uvmalloc(pagetable_t pagetable, uint64 oldsz, uint64 newsz, int xperm){
         return oldsz;
     }
 
-    PGGROUNDUP(oldsz);
+    oldsz = PGGROUNDUP(oldsz);
 
     for(a = oldsz; a < newsz ; a +=PGSIZE){
         mem = kalloc();
@@ -464,6 +451,18 @@ void freewalk(pagetable_t pagetable){
         }
     }
     kfree((void *)pagetable);
+}
+
+
+/*
+summary: this function is used to delete all the mappings of the va and pa also then 
+delete the page table at the last
+*/
+void uvmfree(pagetable_t pagetable, uint64 sz){
+    if(sz > 0){
+        uvmunmap(pagetable, 0, PGGROUNDUP(sz) / PGSIZE, 1);
+    }
+    freewalk(pagetable);
 }
 
 /*
