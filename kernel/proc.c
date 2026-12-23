@@ -1,8 +1,8 @@
 #include "types.h"
 #include "param.h"
 #include "riscv.h"
-#include "proc.h"
 #include "spinlock.h"
+#include "proc.h"
 #include "memlayout.h"
 #include "defs.h"
 
@@ -83,6 +83,41 @@ int allocpid(){
 }
 
 /*
+summary:
+*/
+void proc_freepagetable(pagetable_t pagetable, uint64 sz){
+    uvmunmap(pagetable, TRAMPOLINE, 1, 0);
+    uvmunmap(pagetable, TRAMPOLINE, 1, 0);
+    uvmfree(pagetable, sz);
+}
+
+/*
+summary:- it set the value of all the fields in the proc struct to zero. 
+*/
+static void freeproc(struct proc *p){
+    // here we are freeing the trapframe page if it is occupied
+    if(p->trapframe){
+        kfree((void *)p->trapframe);
+    }
+    p->trapframe = 0;
+
+    if(p->pagetable){
+        proc_freepagetable(p->pagetable, p->sz);
+    }
+
+    p->pagetable = 0;
+    p->sz = 0;
+    p->pid = 0;
+    p->parent = 0;
+    p->name[0] = 0;
+    p->chan = 0;
+    p->killed = 0;
+    p->xstate = 0;
+    p->state=UNUSED;
+}
+
+
+/*
 summary
 1) creating the pointer to the proc struct and setting it value line wise using the for loop
 2) in for loop it is finding first process whose state is UNUSED after that it if found then
@@ -101,7 +136,7 @@ static struct proc * allocproc(void){
         above then all elements are proc struct with all fields of the the proc struct is equal to 
         zero, so all proc struct's state field is initially equal to UNUSED.
         */
-        if(&p->state==UNUSED){
+        if(p->state == UNUSED){
             goto found;
         }
         else{
@@ -187,34 +222,9 @@ int either_copyin(void *dst, int user_src, uint64 src, uint64 len){
         return copyin(p->pagetable, p->sz, dst, src, len);
     }
     else{
-        memove(dst, (char *)src, len);
+        memmove(dst, (char *)src, len);
         return 0;
     }
-}
-
-/*
-summary:- it set the value of all the fields in the proc struct to zero. 
-*/
-static void freeproc(struct proc *p){
-    // here we are freeing the trapframe page if it is occupied
-    if(p->trapframe){
-        kfree((void *)p->trapframe);
-    }
-    p->trapframe = 0;
-
-    if(p->pagetable){
-        proc_freepagetable(p->pagetable, p->sz);
-    }
-
-    p->pagetable = 0;
-    p->sz = 0;
-    p->pid = 0;
-    p->parent = 0;
-    p->name[0] = 0;
-    p->chan = 0;
-    p->killed = 0;
-    p->xstate = 0;
-    p->state=UNUSED;
 }
 
 /*
