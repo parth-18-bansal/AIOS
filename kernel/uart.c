@@ -54,7 +54,7 @@ uart chip.
 // by this register we can configure few things in uart chip 
 #define LCR 3
 
-#define LCR_EIGHT_BITS (3 << 8)
+#define LCR_EIGHT_BITS (3 << 0)
 #define LCR_BAUD_LATCH (1 << 7)
 
 
