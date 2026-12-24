@@ -1,6 +1,9 @@
+#include "types.h"
+#include "riscv.h"
 #include "memlayout.h"
-#include "defs.h"
 #include "spinlock.h"
+#include "defs.h"
+
 
 
 
