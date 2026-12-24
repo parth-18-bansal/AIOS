@@ -15,6 +15,14 @@
 
 struct superblock sb;
 
+/*
+itable stores the cached inode in RAM that we fetch from the disk
+*/
+struct{
+    struct spinlock lock;
+    struct inode inode[NINODE];
+} itable;
+
 // reading the sb and copying at sb
 static void readsb(int dev, struct superblock *sb){
     struct buf *bp;
@@ -249,13 +257,7 @@ static uint bmap(struct inode *ip, uint bn){
 
 }
 
-/*
-itable stores the cached inode in RAM that we fetch from the disk
-*/
-struct{
-    struct spinlock lock;
-    struct inode inode[NINODE];
-} itable;
+
 
 /*
 summary:
@@ -331,7 +333,7 @@ void ilock(struct inode *ip){
 
 // unlock the given inode
 void iunlock(struct inode *ip){
-    if(ip = 0 || !holdingsleep(&ip->lock) || ip->ref < 1){
+    if(ip == 0 || !holdingsleep(&ip->lock) || ip->ref < 1){
         panic("iunlock");
     }
 
