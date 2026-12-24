@@ -2,6 +2,7 @@
 #include "spinlock.h"
 #include "param.h"
 #include "fs.h"
+#include "sleeplock.h"
 #include "buf.h"
 #include "riscv.h"
 #include "defs.h"
@@ -59,6 +60,8 @@ struct log{
 
 struct log log;
 
+static void recover_from_log(void);
+
 void initlog(int dev, struct superblock *sb){
     /*
     logheader should be exactly of one block size
@@ -71,6 +74,8 @@ void initlog(int dev, struct superblock *sb){
 
     log.start = sb->logstart;
     log.dev = dev;
+
+    recover_from_log();
 }
 
 /*
