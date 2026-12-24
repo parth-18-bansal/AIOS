@@ -142,9 +142,10 @@ static struct proc * allocproc(void){
         else{
             release(&p->lock);
         }
-        return 0;
+    }
+    return 0;
 
-        found:
+found:
         p->pid = allocpid();
         p->state = USED;
 
@@ -190,9 +191,6 @@ static struct proc * allocproc(void){
         p->context.sp = p->kstack + PGSIZE;
 
         return p;
-    }
-
-
 }
 
 /*
@@ -258,7 +256,7 @@ pagetable_t proc_pagetable(struct proc *p){
     here we are mapping the va and pa for the trapframe page
     */
     if(mappages(pagetable, TRAPFRAME, PGSIZE, (uint64)(p->trapframe), PTE_R | PTE_W) < 0){
-        uvmummap(pagetable, TRAMPOLINE, 1, 0);
+        uvmunmap(pagetable, TRAMPOLINE, 1, 0);
         uvmfree(pagetable, 0);
         return 0;
     }
