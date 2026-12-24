@@ -3,6 +3,7 @@ struct proc;
 struct spinlock;
 struct context;
 struct stat;
+struct buf;
 
 // bio.c
 void                binit(void);
