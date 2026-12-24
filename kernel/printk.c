@@ -1,6 +1,8 @@
+#include "types.h"
+#include "spinlock.h"
+#include "riscv.h"
 #include "defs.h"
 #include <stdarg.h>
-#include "spinlock.h"
 
 volatile int panicking = 0;
 volatile int panicked = 0;
