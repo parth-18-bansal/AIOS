@@ -1,10 +1,12 @@
-#include "spinlock.h"
 #include "types.h"
+#include "spinlock.h"
 #include "memlayout.h"
 #include "virtio.h"
 #include "riscv.h"
 #include "fs.h"
+#include "sleeplock.h"
 #include "buf.h"
+#include "defs.h"
 
 
 #define R(r) ((volatile uint32 *)(VIRTIO0 + (r)))
