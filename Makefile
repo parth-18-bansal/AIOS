@@ -7,6 +7,9 @@ U = user
 OBJS = \
 	$K/entry.o \
 	$K/start.o \
+	$K/console.o \
+	$K/printk.o \
+	$K/uart.o \
 	$K/kalloc.o \
 	$K/spinlock.o \
 	$K/string.o \
@@ -14,7 +17,14 @@ OBJS = \
 	$K/vm.o \
 	$K/proc.o \
 	$K/swtch.o \
-	$K/trampoline.o
+	$K/trampoline.o \
+	$K/trap.o \
+	$K/bio.o \
+	$K/fs.o \
+	$K/log.o \
+	$K/sleeplock.o \
+	$K/plic.o \
+	$K/virtio_disk.o
 
 # objdump is the linux tool to inspect the object files, we use it for inspect and understanding
 # the object file if we do not have source file.
