@@ -1,7 +1,11 @@
 #include "types.h"
 #include "spinlock.h"
+#include "sleeplock.h"
+#include "fs.h"
 #include "buf.h"
 #include "param.h"
+#include "riscv.h"
+#include "defs.h"
 
 
 /*
@@ -53,7 +57,7 @@ static struct buf *bget(uint dev, uint blockno){
 
     // if buffer is in the buffer cache
     for(b = bcache.head.next; b != &bcache.head; b = b->next){
-        if(b->dev = dev && b->blockno == blockno){
+        if(b->dev == dev && b->blockno == blockno){
             b->refcnt++;
             release(&bcache.lock);
             acquiresleep(&b->lock);
@@ -101,7 +105,7 @@ struct buf *bread(uint dev, uint blockno){
 /*
 summary:
 */
-brelse(struct buf *b){
+void brelse(struct buf *b){
     if(!holdingsleep(&b->lock)){
         panic("brelse");
     }

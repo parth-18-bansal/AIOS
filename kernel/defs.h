@@ -4,6 +4,7 @@ struct spinlock;
 struct context;
 struct stat;
 struct buf;
+struct sleeplock;
 
 // bio.c
 void                binit(void);
@@ -54,6 +55,12 @@ void                plic_complete(int);
 int                 printk(char*, ...) __attribute__ ((format (printf , 1 , 2)));
 void                panic(char*) __attribute__((noreturn));
 void                printkinit(void);
+
+// sleeplock.c
+void                initsleeplock(struct sleeplock*, char*);
+void                acquiresleep(struct sleeplock*);
+void                releasesleep(struct sleeplock*);
+int                 holdingsleep(struct sleeplock*);
 
 // spinklock.c
 void                acquire(struct spinlock*);
@@ -121,6 +128,10 @@ uint64              uvmalloc(pagetable_t, uint64, uint64, int);
 uint64              uvmdealloc(pagetable_t, uint64, uint64);
 int                 copyout(pagetable_t, uint64, uint64, char *, uint64);
 int                 copyin(pagetable_t, uint64, char *, uint64, uint64);
+
+// virtio_disk.c
+void                virtio_disk_init(void);
+void                virtio_disk_rw(struct buf *, int);
 
 // number of element in fixed size array
 #define NELEM(x) (sizeof(x) / sizeof(x[0]))
