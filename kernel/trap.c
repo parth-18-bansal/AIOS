@@ -1,10 +1,14 @@
 #include "types.h"
+#include "param.h"
+#include "spinlock.h"
 #include "proc.h"
-#include "defs.h"
 #include "riscv.h"
+#include "defs.h"
 #include "memlayout.h"
 
 extern char trampoline[], uservec[];
+
+void kernelvec();
 
 /*
 summary:
@@ -12,7 +16,7 @@ summary:
 */
 uint64 usertrap(void){
 
-    int which_dev = 0;
+    //int which_dev = 0;
 
     /*
     here we are checking whether user trap occured or kernel trap, it user trap occur then
@@ -37,7 +41,7 @@ uint64 usertrap(void){
     /*
     8 means cause of the trap is system call
     */
-    if(r_scause == 8){
+    if(r_scause() == 8){
         // syscall
 
         if(killed(p)){
@@ -56,12 +60,12 @@ uint64 usertrap(void){
 
         syscall();
     }
-    else if(){} // device interrupt
+    // else if(){} // device interrupt
 
-    else if(){} // page fault
+    // else if(){} // page fault
     
     else{
-        printk("usertrap(): unexpected scause 0x%1x pid=%d\n", r_scause(), p->pid);
+        printk("usertrap(): unexpected scause 0x%lx pid=%d\n", r_scause(), p->pid);
         
         /*
         stval = supervisor trap value register
@@ -71,8 +75,8 @@ uint64 usertrap(void){
            stval = extra information about the trap
            scause = cause of the trap
         */
-        printk("            sepc=0x%1x stval=0x%1x\n", r_sepc(), r_stval());
-        setkilled(p);
+        printk("            sepc=0x%lx stval=0x%lx\n", r_sepc(), r_stval());
+        //setkilled(p);
     }
 
     if(killed(p)){
