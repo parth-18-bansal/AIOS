@@ -1,6 +1,8 @@
+#include "types.h"
+#include "riscv.h"
 #include "defs.h"
 #include "memlayout.h"
-#include "types.h"
+
 
 /*
 Plic is a platform level interrupt controller
