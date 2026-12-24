@@ -1,11 +1,12 @@
 #include "types.h"
 #include "fs.h"
-#include "file.h"
 #include "spinlock.h"
 #include "param.h"
 #include "sleeplock.h"
+#include "file.h"
 #include "buf.h"
 #include "stat.h"
+#include "riscv.h"
 #include "proc.h"
 #include "defs.h"
 
@@ -110,10 +111,56 @@ static uint balloc(uint dev){
 
 /*
 summary:
+1) traverse inode array(in memory cache of inodes) and check whether we have requested inode
+or not.
+2) if yes then returns that inode and if no then check whether there is any empty element in the 
+array or not
+3) if there is no space for new inode then gives error otherwise create new inode entry
+in the array and return that inode address
+
+iget() only set the dev,inum, ref,valid attributes in the new inode element, other things
+are copied by ilock()
+*/
+static struct inode *iget(uint dev, uint inum){
+    struct inode *ip, *empty;
+
+    acquire(&itable.lock);
+
+    empty = 0;
+
+    for(ip=&itable.inode[0]; ip < &itable.inode[NINODE]; ip++){
+        if(ip->ref > 0 && ip->dev == dev && ip->inum == inum){
+            ip->ref++;
+            release(&itable.lock);
+            return ip;
+        }
+
+        if(empty == 0 && ip->ref == 0){
+            empty = ip;
+        }
+    }
+
+    if(empty == 0){
+        panic("iget: no inodes");
+    }
+
+    ip = empty;
+    ip->dev = dev;
+    ip->inum = inum;
+    ip->valid = 0;
+    ip->ref = 1;
+
+    release(&itable.lock);
+
+    return ip;
+};
+
+/*
+summary:
 traversing each inode and if there is free inode then set it type and return it.
 and if there is no free inode then return 0.
 */
-struct inode * ialloc(uint dev, short type){
+struct inode *ialloc(uint dev, short type){
     int inum;
     struct buf *bp;
     struct dinode *dip;
@@ -176,7 +223,7 @@ static uint bmap(struct inode *ip, uint bn){
             if(addr == 0){
                 return 0;
             }
-            ip->addrs[NDIRECT] == addr;
+            ip->addrs[NDIRECT] = addr;
         }
 
         bp = bread(ip->dev, addr);
@@ -236,51 +283,7 @@ struct inode *idup(struct inode *ip){
     return ip;
 }
 
-/*
-summary:
-1) traverse inode array(in memory cache of inodes) and check whether we have requested inode
-or not.
-2) if yes then returns that inode and if no then check whether there is any empty element in the 
-array or not
-3) if there is no space for new inode then gives error otherwise create new inode entry
-in the array and return that inode address
 
-iget() only set the dev,inum, ref,valid attributes in the new inode element, other things
-are copied by ilock()
-*/
-static struct inode * iget(uint dev, uint inum){
-    struct inode *ip, *empty;
-
-    acquire(&itable.lock);
-
-    empty = 0;
-
-    for(ip=&itable.inode[0]; ip < &itable.inode[NINODE]; ip++){
-        if(ip->ref > 0 && ip->dev == dev && ip->inum == inum){
-            ip->ref++;
-            release(&itable.lock);
-            return ip;
-        }
-
-        if(empty == 0 && ip->ref == 0){
-            empty = ip;
-        }
-    }
-
-    if(empty == 0){
-        panic("iget: no inodes");
-    }
-
-    ip = empty;
-    ip->dev = dev;
-    ip->inum = inum;
-    ip->valid = 0;
-    ip->ref = 1;
-
-    release(&itable.lock);
-
-    return ip;
-};
 
 /*
 summary:
@@ -292,7 +295,7 @@ void ilock(struct inode *ip){
     struct dinode *dip;
 
     if(ip == 0 || ip->ref < 1){
-        painc("ilock");
+        panic("ilock");
     }
 
     acquiresleep(&ip->lock);
@@ -476,7 +479,7 @@ void ireclaim(int dev){
         struct dinode *dip = (struct dinode *)bp->data + inum % IPB;
 
         if(dip->type != 0 && dip->nlink == 0){
-            print("ireclaim: orphaned inode %d\n", inum);
+            printk("ireclaim: orphaned inode %d\n", inum);
             ip = iget(dev,inum);
         }
 
@@ -638,7 +641,7 @@ struct inode *dirlookup(struct inode *dp, char *name, uint *poff){
     uint off, inum;
     struct dirent de;
 
-    for(off; off < dp->size; off += sizeof(de)){
+    for(off = 0; off < dp->size; off += sizeof(de)){
         // dp is the inode of directory and here we are copying one directory entry
         // into de from that directory file
         if(readi(dp, 0, (uint64)&de, off, sizeof(de)) != sizeof(de)){
@@ -725,7 +728,7 @@ static char *skipelem(char *path, char *name){
     char *s;
     int len;
 
-    while(*path == "/"){
+    while(*path == '/'){
         path++;
     }
 
@@ -735,7 +738,7 @@ static char *skipelem(char *path, char *name){
 
     s = path;
     
-    while(*path != "/" && *path != 0){
+    while(*path != '/' && *path != 0){
         path++;
     }
 

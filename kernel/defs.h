@@ -5,6 +5,8 @@ struct context;
 struct stat;
 struct buf;
 struct sleeplock;
+struct superblock;
+
 
 // bio.c
 void                binit(void);
@@ -23,6 +25,12 @@ void                consoleinit(void);
 void*               kalloc(void);
 void                kfree(void *);
 void                kinit(void);
+
+// log.c
+void                initlog(int, struct superblock*);
+void                log_write(struct buf*);
+void                begin_op(void);
+void                end_op(void);
 
 // proc.c
 int                 cpuid(void);
