@@ -19,10 +19,12 @@ OBJS = \
 	$K/swtch.o \
 	$K/trampoline.o \
 	$K/trap.o \
+	$K/syscall.o \
 	$K/bio.o \
 	$K/fs.o \
 	$K/log.o \
 	$K/sleeplock.o \
+	$K/kernelvec.o \
 	$K/plic.o \
 	$K/virtio_disk.o
 
