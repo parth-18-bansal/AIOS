@@ -1,5 +1,6 @@
 #include "types.h"
 #include "spinlock.h"
+#include "riscv.h"
 #include "defs.h"
 
 struct {
@@ -161,6 +162,8 @@ int consolewrite(int user_src, uint64 src, int n){
 
         i = i + nn;
     }
+
+    return 1;
 }
 
 
