@@ -1,7 +1,10 @@
+#include "types.h"
+#include "spinlock.h"
 #include "sleeplock.h"
+#include "riscv.h"
+#include "param.h"
 #include "defs.h"
 #include "proc.h"
-#include "spinlock.h"
 
 
 void initsleeplock(struct sleeplock *lk, char *name){
