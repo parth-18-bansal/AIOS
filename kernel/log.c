@@ -1,7 +1,10 @@
+#include "types.h"
 #include "spinlock.h"
 #include "param.h"
 #include "fs.h"
 #include "buf.h"
+#include "riscv.h"
+#include "defs.h"
 
 /*
 log header stores two thing
