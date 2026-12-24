@@ -1,3 +1,4 @@
+#include "riscv.h"
 #include "memlayout.h"
 
 .section trampsec
@@ -52,6 +53,6 @@ uservec:
         sd t6, 280(a0)
 
         // t0 is also temporary register
-        csrr t0 sscratch
+        csrr t0, sscratch
         sd t0, 112(a0)
 
